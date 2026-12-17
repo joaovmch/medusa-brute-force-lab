@@ -1,3 +1,4 @@
+# Medusa Brute Force Lab
 Projeto desenvolvido para praticar o uso da ferramenta Medusa, aprofundando os conhecimentos adquiridos no curso de cibersegurança da DIO.
 
 O objetivo é realizar testes controlados de força bruta em ambientes de laboratório e documentar os comandos, resultados e medidas de segurança.
