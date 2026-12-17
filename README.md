@@ -36,9 +36,9 @@ Projeto educacional de laboratório para estudar autenticação, enumeração de
 | Reconhecimento com Nmap | Registrado | Saída identifica FTP, SSH, HTTP e SMB |
 | FTP com Medusa | Resultado positivo registrado | Medusa encontrou uma combinação válida no laboratório |
 | Acesso web ao DVWA | Concluído | Captura do navegador mostra a página/formulário de login |
-| Teste HTTP do DVWA com Medusa | Tentativa relatada como realizada | Comando informado pelo autor; captura comprova o acesso à tela de login. Não atribuir descoberta de credencial sem evidência específica |
-| Enumeração SMB com enum4linux | <strong>Concluída</strong> | Sessão nula, workgroup/servidor, compartilhamentos, usuários/grupos e política parcial de senhas |
-| Password spraying/brute force SMB | Não demonstrado | As capturas disponíveis são de enumeração, não de tentativas automatizadas de senha |
+| Teste HTTP do DVWA com Medusa | Tentativa relatada como realizada | Comando informado pelo autor; não atribuir descoberta de credencial sem evidência específica |
+| Enumeração SMB com enum4linux | Concluída | Sessão nula, workgroup/servidor, compartilhamentos, usuários/grupos e política parcial de senhas |
+| Autenticação SMB com Medusa | <strong>Sucesso comprovado</strong> | `msfadmin:msfadmin`; saída informa `ADMIN$ - Access Allowed` |
 | Mitigações | Pendente | Consolidar recomendações após os cenários |
 
 ## Relatórios
@@ -49,9 +49,9 @@ Projeto educacional de laboratório para estudar autenticação, enumeração de
 
 ## Observações
 
-- As credenciais exibidas nas evidências são apresentadas como credenciais de laboratório, conforme informado pelo autor.
+- As credenciais exibidas nas evidências são credenciais do ambiente de laboratório, conforme informado pelo autor.
 - A evidência do DVWA demonstra a aplicação acessível e sua tela de login; não demonstra, por si só, uma credencial descoberta pelo Medusa.
-- A enumeração SMB foi realizada com enum4linux. A sessão nula permitiu obter informações do serviço, compartilhamentos, contas/grupos e política parcial.
+- A enumeração SMB foi realizada com enum4linux; o teste subsequente com Medusa confirmou uma combinação de autenticação aceita e acesso permitido ao recurso `ADMIN$`.
 - Os resultados são limitados ao que foi capturado e documentado; não representam uma auditoria completa do sistema.
 
 ## Mitigações a estudar
