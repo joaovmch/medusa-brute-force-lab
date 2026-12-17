@@ -37,8 +37,8 @@ A topologia e o isolamento de rede ainda precisam ser documentados com evidênci
 |---|---|---|
 | Reconhecimento de serviços com Nmap | Registrado | Saída identifica FTP, SSH, HTTP e SMB |
 | FTP com Medusa | Resultado positivo registrado | Medusa encontrou uma combinação válida no laboratório |
-| Acesso web ao DVWA | Acessível | Página inicial e formulário de login registrados |
-| Brute Force no DVWA | Pendente | Ainda não há resultado do teste nas evidências recebidas |
+| Acesso web ao DVWA | Concluído | Captura do navegador mostra a página/formulário de login |
+| Teste HTTP do DVWA com Medusa | Tentativa relatada como realizada | Comando informado pelo autor; captura comprova o acesso à tela de login. Não registrar descoberta de credencial sem evidência específica |
 | Enumeração e password spraying SMB | Pendente | Portas SMB identificadas; teste ainda não documentado |
 | Mitigações | Pendente | A desenvolver após os testes |
 
@@ -52,6 +52,7 @@ A topologia e o isolamento de rede ainda precisam ser documentados com evidênci
 
 - As credenciais exibidas nas evidências são apresentadas como credenciais de laboratório, conforme informado pelo autor.
 - Os resultados são limitados ao que foi capturado e documentado; não representam uma auditoria completa do sistema.
+- A evidência atual do DVWA demonstra a aplicação acessível e sua tela de login. Ela não demonstra, por si só, uma credencial descoberta pelo Medusa.
 - Os testes pendentes não devem ser interpretados como concluídos.
 
 ## Mitigações a estudar
