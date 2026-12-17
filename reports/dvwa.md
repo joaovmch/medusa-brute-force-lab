@@ -1,37 +1,40 @@
 # Relatório — DVWA
 
-**Estado:** aplicação acessível; teste de força bruta pendente.
+**Estado:** acesso à aplicação e tela de login documentados; tentativa de teste HTTP com Medusa relatada pelo autor.
 
-## 1. Evidências recebidas
+## 1. Evidência de acesso à aplicação
 
-As capturas mostram:
+A captura de tela apresentada pelo autor mostra o DVWA aberto no navegador, com o formulário de autenticação visível, no endereço:
 
-- Página inicial do Damn Vulnerable Web Application (DVWA).
-- Formulário de login com campos de usuário e senha.
-- Acesso pelo navegador ao endereço `http://192.168.56.102/dvwa/login.php`.
+`http://192.168.56.102/dvwa/login.php`
 
-## 2. O que está comprovado
+Essa captura comprova que a aplicação web estava acessível e que a tela de login foi carregada no navegador.
 
-As imagens comprovam que a interface do DVWA foi carregada e que a página de autenticação estava acessível a partir da máquina utilizada no laboratório.
+## 2. Teste HTTP com Medusa
 
-## 3. O que ainda não está comprovado
+O autor informou a realização de uma tentativa de teste do formulário HTTP do DVWA com o seguinte comando:
 
-Até o momento, não foi apresentada saída de execução do Medusa ou de outra ferramenta contra o formulário DVWA. Portanto, não é possível afirmar que o cenário de força bruta web foi executado ou concluído.
+```bash
+medusa -h 192.168.56.102 -U users.txt -P passwords.txt -M http \
+  -m PAGE: '/dvwa/login.php' \
+  -m FORM: '/username=^USER^&password=^PASS^&Login=Login' \
+  -m 'FAIL=Login failed' -t 6
+```
 
-Também não há evidência suficiente para registrar o nível de segurança configurado no DVWA, o comportamento do formulário diante de tentativas inválidas ou uma autenticação encontrada.
+O comando foi registrado conforme informado, sem alteração de seus parâmetros.
 
-## 4. Próximos registros necessários
+## 3. Resultado e limite da evidência
 
-Quando o teste autorizado no laboratório for realizado, documentar:
+O resultado apresentado para esta etapa é a abertura do DVWA no navegador e a captura da tela de login. Isso comprova a acessibilidade da interface web.
 
-- Nível de segurança configurado no DVWA.
-- Parâmetros e comportamento do formulário.
-- Ferramenta e método de teste utilizados.
-- Resultado observado, incluindo falhas e eventuais controles.
-- Capturas de tela e saída relevante.
-- Mitigações aplicáveis.
+A captura da página de login não deve ser confundida com uma confirmação de credenciais encontradas pelo Medusa. Não há, no material atualmente documentado neste relatório, uma saída do terminal que comprove descoberta de usuário/senha ou autenticação bem-sucedida pelo teste automatizado.
 
-## 5. Mitigações a avaliar
+Portanto, o registro correto é:
+- Acesso ao DVWA e tela de login: **concluído e evidenciado**.
+- Tentativa HTTP com Medusa: **relatada como realizada pelo autor**.
+- Descoberta de credencial pelo Medusa: **não afirmada por esta evidência**.
+
+## 4. Mitigações a avaliar
 
 - Limitação de tentativas por conta e origem.
 - Atrasos progressivos e bloqueio temporário.
@@ -40,4 +43,4 @@ Quando o teste autorizado no laboratório for realizado, documentar:
 - Registro, monitoramento e alertas de autenticação.
 - MFA quando aplicável.
 
-**Conclusão atual:** DVWA acessível no laboratório. Teste de força bruta web permanece pendente.
+**Conclusão:** a etapa de acesso ao DVWA está documentada com a captura da tela de login. O comando de teste HTTP informado também foi registrado. O relatório não atribui ao Medusa uma descoberta de credenciais que não esteja demonstrada na evidência disponível.
