@@ -20,7 +20,7 @@ Projeto educacional de laboratório para estudar autenticação, enumeração de
 | Host de laboratório | 192.168.56.102 |
 | FTP identificado | vsftpd 2.3.4 |
 | SMB identificado | Samba 3.0.20-Debian (enum4linux/srvinfo) |
-| Ferramentas | Nmap, Medusa 2.3 e enum4linux 0.9.1 |
+| Ferramentas | Nmap, Medusa 2.3, enum4linux 0.9.1 e smbclient |
 
 ## Estrutura
 
@@ -36,9 +36,10 @@ Projeto educacional de laboratório para estudar autenticação, enumeração de
 | Reconhecimento com Nmap | Registrado | Saída identifica FTP, SSH, HTTP e SMB |
 | FTP com Medusa | Resultado positivo registrado | Medusa encontrou uma combinação válida no laboratório |
 | Acesso web ao DVWA | Concluído | Captura do navegador mostra a página/formulário de login |
-| Teste HTTP do DVWA com Medusa | Tentativa relatada como realizada | Comando informado pelo autor; não atribuir descoberta de credencial sem evidência específica |
+| Teste HTTP do DVWA com Medusa | Tentativa relatada como realizada | Comando informado pelo autor; não há saída do terminal que confirme descoberta de credencial |
 | Enumeração SMB com enum4linux | Concluída | Sessão nula, workgroup/servidor, compartilhamentos, usuários/grupos e política parcial de senhas |
-| Autenticação SMB com Medusa | <strong>Sucesso comprovado</strong> | `msfadmin:msfadmin`; saída informa `ADMIN$ - Access Allowed` |
+| Autenticação SMB com Medusa | Sucesso comprovado | Credencial de laboratório aceita; saída informa acesso permitido ao recurso administrativo `ADMIN$` |
+| Listagem autenticada SMB com smbclient | Concluída | Listagem autenticada de compartilhamentos, incluindo `msfadmin`, `tmp`, `print$`, `opt`, `IPC$` e `ADMIN$` |
 | Mitigações | Pendente | Consolidar recomendações após os cenários |
 
 ## Relatórios
@@ -51,7 +52,7 @@ Projeto educacional de laboratório para estudar autenticação, enumeração de
 
 - As credenciais exibidas nas evidências são credenciais do ambiente de laboratório, conforme informado pelo autor.
 - A evidência do DVWA demonstra a aplicação acessível e sua tela de login; não demonstra, por si só, uma credencial descoberta pelo Medusa.
-- A enumeração SMB foi realizada com enum4linux; o teste subsequente com Medusa confirmou uma combinação de autenticação aceita e acesso permitido ao recurso `ADMIN$`.
+- A enumeração SMB foi realizada com enum4linux; o teste subsequente com Medusa confirmou uma combinação de autenticação aceita. A listagem autenticada com smbclient confirmou os compartilhamentos visíveis para a conta utilizada.
 - Os resultados são limitados ao que foi capturado e documentado; não representam uma auditoria completa do sistema.
 
 ## Mitigações a estudar
